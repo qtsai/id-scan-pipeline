@@ -1,0 +1,46 @@
+# ============================================================
+# Dutch Passport OCR Pipeline — Requirements
+# Python 3.10+ | Windows | NVIDIA RTX 4060
+# ============================================================
+#
+# Install with:
+#   pip install --upgrade pip
+#   pip install -r requirements.txt
+#
+# ⚠️  DO NOT install paddleocr or paddlepaddle-gpu
+#     They cause DLL conflicts on Windows with CUDA.
+#     This pipeline uses EasyOCR instead.
+# ============================================================
+
+# --- Image processing ---
+opencv-python>=4.13.0.92
+Pillow>=11.3.0
+numpy==2.4.3
+scikit-image>=0.26.0
+
+# --- OCR (replaces PaddleOCR — Windows CUDA compatible) ---
+easyocr>=1.7.2
+
+# --- MRZ checksum validation ---
+mrz>=0.6.2
+
+# --- Ollama VLM client ---
+ollama==0.6.1
+
+# --- Data validation ---
+pydantic>=2.13.0b2
+
+# --- Database ORM ---
+sqlalchemy>=2.1.0b1
+
+# --- REST API ---
+fastapi>=0.135.1
+uvicorn[standard]>=0.41.0
+
+# --- File upload support for FastAPI ---
+python-multipart>=0.0.19
+
+# --- Optional: PDF input support ---
+# pdf2image>=1.16.3
+# poppler-utils must also be installed separately on Windows:
+# https://github.com/oschwartz10612/poppler-windows/releases

@@ -1,0 +1,4 @@
+"test_images/" 
+"*.db" 
+"id-scan-pipeline-env/" 
+"__pycache__/" 
