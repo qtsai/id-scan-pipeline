@@ -1,11 +1,13 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import JSONResponse
 import shutil
-import os
 import uuid
 
 from main import process_passport
 from database import get_all_passports
+
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
 
 app = FastAPI(
     title="Passport Scanner API",
@@ -20,6 +22,8 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 async def scan_passport(
         file: UploadFile = File(...),
         model: str = "minicpm-v"
+        # model: str = "llava"
+        # model: str = "moondream"
 ):
     # Save uploaded file temporarily
     ext = file.filename.split(".")[-1]
